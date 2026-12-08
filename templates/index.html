@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a clean, shareable profile card.">
+  <title>Profile Studio | Create your card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Profile Studio home">
+        <span class="brand-mark">P</span><span>profile<span class="brand-light">studio</span></span>
+      </a>
+      <span class="top-note"><span class="status-dot"></span> YOUR SPACE, YOUR STORY</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">MAKE A GREAT FIRST IMPRESSION</p>
+      <h1>Your profile,<br><span>beautifully you.</span></h1>
+      <p class="intro-copy">A little about you goes a long way. Create a profile card that captures who you are.</p>
+    </section>
+
+    <section class="workspace" aria-label="Profile card creator">
+      <form id="profile-form" class="form-panel" novalidate>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">GET STARTED</p>
+            <h2>Build your profile</h2>
+          </div>
+          <span class="step-pill">01 / 01</span>
+        </div>
+
+        <label for="name">Full name <span class="required">*</span></label>
+        <input id="name" name="name" type="text" maxlength="80" placeholder="e.g. Alex Morgan" autocomplete="name" required>
+        <p class="field-error" id="name-error"></p>
+
+        <div class="label-row">
+          <label for="bio">A little about you <span class="required">*</span></label>
+          <span class="counter" id="bio-counter">0 / 300</span>
+        </div>
+        <textarea id="bio" name="bio" maxlength="1000" rows="4" placeholder="What do you love doing? What are you working on?" required></textarea>
+        <p class="field-hint">Keep it short, genuine, and uniquely you.</p>
+        <p class="field-error" id="bio-error"></p>
+
+        <label for="image_url">Profile image URL <span class="required">*</span></label>
+        <input id="image_url" name="image_url" type="url" placeholder="https://example.com/photo.jpg" required>
+        <p class="field-hint">Use a publicly accessible image link beginning with https://.</p>
+        <p class="field-error" id="image_url-error"></p>
+
+        <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+        <button id="submit-button" type="submit">
+          <span>Create my profile</span><span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="privacy-note"><span aria-hidden="true">✦</span> Your details are used to create this card.</p>
+      </form>
+
+      <aside class="preview-panel">
+        <div class="preview-topline">
+          <span class="eyebrow">LIVE PREVIEW</span>
+          <span class="preview-tag">PROFILE CARD</span>
+        </div>
+        <div class="preview-stage">
+          <div class="profile-card" id="profile-card" aria-live="polite">
+            <div class="card-cover">
+              <span class="cover-orbit orbit-one"></span>
+              <span class="cover-orbit orbit-two"></span>
+              <span class="cover-label">A LITTLE INTRODUCTION</span>
+            </div>
+            <div class="avatar-wrap">
+              <div class="avatar-placeholder" id="avatar-placeholder">P</div>
+              <img id="profile-image" class="profile-image hidden" alt="Profile portrait">
+            </div>
+            <div class="card-content">
+              <span class="card-kicker">HELLO, I'M</span>
+              <h3 id="card-name">Your name here</h3>
+              <p id="card-bio">Your story will appear here once you create your profile. Add a photo, a name, and a few words about yourself.</p>
+              <div class="card-footer"><span class="footer-star">✳</span><span>MADE TO BE YOU</span></div>
+            </div>
+          </div>
+          <p class="preview-caption" id="preview-caption">Your finished card will appear here.</p>
+        </div>
+        <div class="preview-foot"><span class="mini-spark">✦</span> Simple details. A memorable introduction.</div>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>PROFILE STUDIO</span><span>CREATE · EXPRESS · CONNECT</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
